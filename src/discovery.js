@@ -30,7 +30,7 @@ export function searchBox(l,q='',area='',onlyRx=false) {
   return `<form class="lookup" role="search" action="${p(l,'medicines')}" method="get" data-picker="${esc(JSON.stringify(records))}">
     ${area?`<input type="hidden" name="area" value="${esc(area)}">`:''}${onlyRx?'<input type="hidden" name="status" value="rx">':''}
     ${icon('<circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/>')}
-    <input type="search" name="q" value="${esc(q)}" maxlength="120" autocomplete="off" enterkeyhint="search" spellcheck="false" placeholder="${tr('药名、成分、厂家或规格','Name, ingredient or strength','販売名・成分・規格')}" aria-label="${esc(UI[l].searchPlaceholder)}">
+    <input type="search" name="q" value="${esc(q)}" maxlength="120" autocomplete="off" enterkeyhint="search" spellcheck="false" placeholder="${tr('药名、成分、厂家或规格','Name or strength','販売名・成分・規格')}" aria-label="${esc(UI[l].searchPlaceholder)}">
     <button>${tr('查药','Search','検索')}</button>
     <ul id="name-list" role="listbox" aria-label="${tr('药名匹配','Matching names','候補')}" hidden></ul>
     <span class="srCount" role="status"></span>
@@ -56,7 +56,7 @@ export function introduction(l) {
     ${searchBox(l)}
     <div class="examples"><span>${tr('搜索示例','Try','検索例')}</span>${examples.map(x=>`<a href="${p(l,'medicines')}?q=${encodeURIComponent(x)}">${x}</a>`).join('')}</div>
   </div></section>
-  <nav class="paths" aria-label="${esc(UI[l].routeTitle)}"><div class="wrap">
+  <nav class="paths" dir="${['ar','ur'].includes(l)?'rtl':'ltr'}" lang="${l}" aria-label="${esc(UI[l].routeTitle)}"><div class="wrap">
     ${UI[l].routeItems.map(([route,title],i)=>`<a href="${p(l,route)}">${icon(icons[i])}<span>${esc(shortcuts[i]||title)}</span><b aria-hidden="true">↗</b></a>`).join('')}
   </div></nav>
   <section class="showcase wrap"><div class="spread"><h2>${tr('药品资料选览','Inside the directory','医薬品の例')}</h2>

@@ -3,6 +3,10 @@ export const LOOKUP_CSS = `
 :root{--header:76px;--paper:#fafbf8;--surface:#fff;--ink:#103c3c;--teal:#09695f;--red:#bd4932;--max:1248px}
 html{scroll-padding-top:125px}
 .top{background:#fff}
+.brand{direction:ltr}
+.contentLanguage a{white-space:nowrap}
+html:lang(de) .top .nav{gap:0 14px}
+html:lang(de) .top .nav a{font-size:13px}
 .top .bar{height:auto;min-height:var(--header);display:flex;flex-wrap:wrap;gap:4px 2vw;padding-block:10px}
 .top .nav{display:flex;flex-wrap:wrap;justify-content:center;gap:0 clamp(12px,1.5vw,28px);flex:1;order:0;align-self:center}
 .top .nav a{height:auto;min-height:44px;font-size:14px;white-space:normal;text-align:center;line-height:1.35;overflow-wrap:anywhere}
@@ -15,7 +19,7 @@ html{scroll-padding-top:125px}
 .bay:before{content:"";position:absolute;inset:0;z-index:-1;background:url('/tokyo-bay.svg') no-repeat right bottom;background-size:auto 100%;max-width:100%;mask-image:linear-gradient(to right,transparent 34%,black 61%)}
 .bay .wrap{padding:clamp(46px,4.35vw,74px) 0 clamp(44px,3.8vw,68px)}
 .folio{display:flex;align-items:center;gap:11px;letter-spacing:.13em;font-size:12px;font-weight:750;color:#326059;text-transform:uppercase}
-.folio:before{content:"";width:10px;height:10px;border-radius:50%;background:#c64e38}
+.folio:before{content:"";flex:none;width:10px;height:10px;border-radius:50%;background:#c64e38}
 .bay h1,.showcase h2,.medicineIndexIntro h1,.medicineHeroCopy h1{font-family:inherit;font-weight:700;letter-spacing:-.035em;line-height:1.15}
 .bay h1{font-size:clamp(46px,4.6vw,72px);margin:17px 0;max-width:58%}
 .bay p{margin:0 0 28px;max-width:min(48%,570px);font-size:17px;line-height:1.7;color:#3f5c5b}
@@ -133,7 +137,7 @@ html{scroll-padding-top:125px}
  .bay p{max-width:55%}
 }
 @media(max-width:760px){
- html{scroll-padding-top:74px}
+ html{scroll-padding-top:74px;scroll-padding-bottom:78px}
  .wrap{width:calc(100% - 36px)}
  .top .lang{width:112px;font-size:13px}
  .top .brand{gap:5px}
@@ -210,6 +214,7 @@ html{scroll-padding-top:125px}
  .top .wordTop b{font-size:11px}
  .lookup svg{display:none}
  .lookup input[type=search]{padding-inline:7px}
+ .folio{letter-spacing:.05em;font-size:10px}
  .examples{gap:0 9px;font-size:12px}
  .spread h2{font-size:19px}
  .spread a{font-size:13px}
