@@ -1,3 +1,4 @@
+import {LOOKUP_CSS} from './lookup-styles.js';
 /* Page-specific redesign overrides for the existing shared components. */
 export const DESIGN_CSS = `
 :root{--paper:#f5f2e9;--paper-2:#edece4;--surface:#fffefb;--surface-soft:#f8f7f1;--ink:#183b3c;--ink-2:#315556;--muted:#506467;--line:#d8dfd7;--line-strong:#adc2b8;--teal:#21645c;--teal-dark:#174c47;--teal-soft:#e5f0e8;--red:#ac634d;--max:1320px;--header:84px}
@@ -245,4 +246,4 @@ body{font-size:16px;line-height:1.7;background:var(--paper)}
 
 .operatorDisclosure{background:#edf2eb;border-left:3px solid #42685a;padding:24px 28px;margin-bottom:30px}.operatorDisclosure h2{font-size:20px;margin:0 0 12px}.operatorDisclosure p{font-size:14px;line-height:1.9;margin:10px 0}.operatorDisclosure a,.inquiryPrivacy a{color:#285d48;text-decoration:underline;text-underline-offset:3px}.inquiryPrivacy{font-size:13px;line-height:1.8;margin:14px 0}.legalArticle section{padding:22px 0;border-bottom:1px solid #d6dfd8}.legalArticle section h2{font-size:24px;margin:0 0 12px}.legalArticle section p{margin:0;line-height:1.9}.policyUpdated{font-size:13px!important;margin-top:18px!important}.policyServices a,.policyRelated a{color:#285d48;text-decoration:underline;text-underline-offset:3px}.policyServices li{margin:10px 0;overflow-wrap:anywhere}.policyRelated{display:flex;gap:20px;flex-wrap:wrap;padding-top:24px;font-size:14px}
 @media(max-width:560px){.operatorDisclosure{padding:20px}.legalArticle section h2{font-size:20px}.legalArticle section p{font-size:15px}.legalArticle section{padding:20px 0}}
-`;
+` + LOOKUP_CSS;
