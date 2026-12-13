@@ -49,7 +49,7 @@ function siteGraph(l){
  };
 }
 function speculationRules(){
- const rules={prefetch:[{where:{and:[{href_matches:"/*"},{not:{selector_matches:"a[target='_blank'],a[href^='mailto:'],.no-prefetch"}}]},eagerness:"moderate"}]};
+ const rules={prefetch:[{where:{and:[{href_matches:"/*"},{not:{selector_matches:"a[target='_blank'],a[href^='mailto:'],a[href*='?'],.no-prefetch"}}]},eagerness:"moderate"}]};
  return `<script type="speculationrules">${JSON.stringify(rules).replace(/</g,'\\u003c')}</script>`;
 }
 function localeSwitchQuery(url,active,l){
@@ -60,7 +60,7 @@ function localeSwitchQuery(url,active,l){
  }
  if(active==='medicines'){
   const area=url.searchParams.get('area')||'';
-  if(area&&UI[l].filters[area])params.set('area',area);
+  if(area&&Object.hasOwn(UI[l].filters,area))params.set('area',area);
   if(url.searchParams.get('status')==='rx')params.set('status','rx');
  }
  if(active==='health'&&['food','functional-food','nutrient-food'].includes(url.searchParams.get('kind')))params.set('kind',url.searchParams.get('kind'));
@@ -91,7 +91,27 @@ export function shell(l,req,title,description,active,body,extraLd=''){
  const pageBody=body.replace(/<main([^>]*)>/,`<main$1 id="main-content" tabindex="-1" lang="${contentLang(l)}"${contentLang(l)==='en'?' dir="ltr"':''}>${crumbs}${fallback}`);
  const skip=tr('跳至主要内容','Skip to main content','本文へ移動');
  return `<!doctype html><html lang="${currentLang}" dir="${htmlDir(l)}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(fullTitle)}</title><meta name="description" content="${esc(description)}"><meta name="author" content="TOKYO MEDI"><meta name="robots" content="${robots}"><meta name="theme-color" content="#26363a"><meta name="color-scheme" content="light"><meta name="format-detection" content="telephone=no"><link rel="preconnect" href="https://images.unsplash.com" crossorigin><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="sitemap" type="application/xml" href="/sitemap.xml"><link rel="canonical" href="${canonical}">${alts}<meta property="og:type" content="website"><meta property="og:site_name" content="TOKYO MEDI"><meta property="og:title" content="${esc(fullTitle)}"><meta property="og:description" content="${esc(description)}"><meta property="og:url" content="${canonical}"><meta property="og:locale" content="${ogLocale[complete?l:'en']}"><meta property="og:image" content="${SITE}/og-cover.png"><meta property="og:image:secure_url" content="${SITE}/og-cover.png"><meta property="og:image:type" content="image/png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="TOKYO MEDI — Japanese medicine, health and medical travel reference"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="${esc(fullTitle)}"><meta name="twitter:description" content="${esc(description)}"><meta name="twitter:image" content="${SITE}/og-cover.png"><meta name="twitter:image:alt" content="TOKYO MEDI — Japanese medicine, health and medical travel reference">${ogAlts}${jsonLd(siteGraph(l))}${extraLd}${speculationRules()}<link rel="stylesheet" href="${STYLESHEET_PATH}"></head><body>
- <a class="skipLink" href="#main-content">${skip}</a><header class="top"><div class="wrap bar"><a class="brand" href="${p(l)}">${brandLogo()}</a><nav class="nav" aria-label="Primary navigation">${nav.map(n=>`<a class="${active===n?'on':''}" ${active===n?'aria-current="page"':''} href="${p(l,n)}">${esc(t.nav[n])}</a>`).join('')}</nav><div class="headTools"><a class="headSearch" href="${p(l,'medicines')}">⌕ ${esc(t.search)}</a><span class="searchContext" role="note">${esc(t.official)} · PMDA / MHLW</span><select class="lang" aria-label="Language" onchange="location.href=this.value">${LOCALES.map(x=>`<option value="${swapLocale(url.pathname,x)}${switchQuery}" ${x===l?'selected':''}>${localeName[x]}</option>`).join('')}</select></div></div></header>
+ <a class="skipLink" href="#main-content">${skip}</a><header class="top"><div class="wrap bar"><a class="brand" href="${p(l)}">${brandLogo()}</a><nav class="nav" id="primary-nav" aria-label="${tr('主导航','Primary navigation','メインナビゲーション')}">${nav.map(n=>`<a class="${active===n?'on':''}" ${active===n?'aria-current="page"':''} href="${p(l,n)}">${esc(t.nav[n])}</a>`).join('')}</nav><div class="headTools"><select class="lang" aria-label="Language" onchange="location.href=this.value">${LOCALES.map(x=>`<option value="${swapLocale(url.pathname,x)}${switchQuery}" ${x===l?'selected':''}>${localeName[x]}</option>`).join('')}</select><button class="menuButton" type="button" hidden aria-controls="primary-nav" aria-expanded="false" aria-label="${tr('菜单','Menu','メニュー')}"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" stroke="currentColor" stroke-width="1.8"><path d="M2 6h20M2 12h20M2 18h20"/></svg></button></div></div></header>
+ <script>
+ const menu=document.querySelector('.menuButton'), nav=document.getElementById('primary-nav');
+ const small=matchMedia('(max-width: 1020px)');
+ function setMenu(open){
+   menu.hidden=!small.matches;
+   menu.setAttribute('aria-expanded',String(open));
+   nav.hidden=small.matches&&!open;
+ }
+ setMenu(false);
+ small.addEventListener('change',()=>setMenu(false));
+ menu.onclick=()=>{setMenu(nav.hidden);if(!nav.hidden)nav.querySelector('a').focus()};
+ document.addEventListener('keydown',event=>{
+   if(event.key==='Escape'&&small.matches&&!nav.hidden){setMenu(false);menu.focus()}
+ });
+ document.querySelector('.top').addEventListener('focusout',event=>{
+   if(event.relatedTarget&&!event.currentTarget.contains(event.relatedTarget))setMenu(false);
+ });
+ document.addEventListener('click',event=>{if(!event.target.closest('.top'))setMenu(false)});
+ window.addEventListener('pageshow',()=>setMenu(false));
+ </script>
  ${pageBody}
  <footer class="foot"><div class="wrap footGrid"><div><div class="brand footBrand">${brandLogo()}</div><p>${esc(t.footer)}</p><p>${esc(t.rxNotice)}</p></div><div class="footLinks"><div>${['medicines','health','guides','travel'].map(n=>`<a href="${p(l,n)}">${esc(t.nav[n])}</a>`).join('')}</div><div>${['sources','about','inquiry'].map(n=>`<a href="${p(l,n)}">${esc(t.nav[n])}</a>`).join('')}<a href="mailto:${EMAIL}">${EMAIL}</a>${whatsappLink()}${policyLinks}</div></div></div><div class="wrap footBottom"><span>© ${new Date().getUTCFullYear()} TOKYO MEDI</span><span>TOKYO MEDI · ${VERSION}</span></div></footer><script>const readingMedia=matchMedia('(max-width:820px)');function fitReadingMenu(){document.querySelectorAll('.readingMenu').forEach(menu=>menu.open=!readingMedia.matches)}fitReadingMenu();readingMedia.addEventListener('change',fitReadingMenu);document.querySelectorAll('.readingMenu a').forEach(a=>a.addEventListener('click',()=>{if(readingMedia.matches)a.closest('details').open=false}));</script></body></html>`;
 }

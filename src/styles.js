@@ -1580,7 +1580,7 @@ p{text-wrap:pretty}
 /* Progressive enhancement */
 @view-transition{navigation:auto}
 .top{view-transition-name:site-header}
-.brand{view-transition-name:site-brand}
+.top .brand{view-transition-name:site-brand}
 .hero h1,.pageHero h1{view-transition-name:page-title}
 ::view-transition-group(site-header),
 ::view-transition-group(site-brand),
